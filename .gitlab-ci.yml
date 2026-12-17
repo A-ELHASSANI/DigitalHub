@@ -1,0 +1,39 @@
+# DigitalHub CI — GitLab
+# Increment 1: compile + unit tests (no Docker services needed at this stage).
+stages: [verify-backend, verify-frontend]
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+verify-backend:
+  stage: verify-backend
+  image: maven:3.9-eclipse-temurin-21
+  cache:
+    key: maven-$CI_COMMIT_REF_SLUG
+    paths: [.m2/repository]
+  script:
+    - cd backend
+    - mvn -B -ntp verify
+  artifacts:
+    when: always
+    reports:
+      junit: backend/target/surefire-reports/TEST-*.xml
+
+verify-frontend:
+  stage: verify-frontend
+  image: node:20-alpine
+  cache:
+    key: npm-$CI_COMMIT_REF_SLUG
+    paths: [frontend/node_modules/]
+  script:
+    - cd frontend
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - frontend/dist/
+    expire_in: 1 week
+
+# Increment 2 adds: docker image build/push, integration tests with
+# Testcontainers services, dependency vulnerability scan (OWASP dependency-check),
+# and a deploy stage (review -> staging -> production).

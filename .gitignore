@@ -1,0 +1,30 @@
+# --- Java / Maven ---
+target/
+*.class
+*.jar
+.m2/
+
+# --- Node / Angular ---
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+
+# --- Secrets & environment (NEVER commit) ---
+.env
+*.env.local
+secrets/
+
+# --- Local storage of uploaded files ---
+storage/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# --- Logs & dumps ---
+*.log
+*.sql.bak
